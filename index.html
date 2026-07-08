@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaddam Atish | Frontend Developer</title>
+<meta name="description" content="Portfolio of Gaddam Atish — Computer Science Engineering student, Frontend Developer, and aspiring Full Stack Developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Icon Sprite -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-github" viewBox="0 0 24 24">
+    <path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.99 3.24 9.22 7.74 10.71.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.15.68-3.81-1.34-3.81-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.52-.29-5.16-1.26-5.16-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.9 10.9 0 0 1 5.72 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.8 1.17 3.04 0 4.35-2.65 5.31-5.17 5.59.41.35.77 1.04.77 2.1 0 1.52-.01 2.74-.01 3.11 0 .3.2.66.79.55A11.02 11.02 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5z"/>
+  </symbol>
+  <symbol id="icon-linkedin" viewBox="0 0 24 24">
+    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/>
+  </symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24">
+    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.2.3 7.4 5.87a.7.7 0 0 0 .8 0l7.4-5.87A.6.6 0 0 0 19.3 5H4.7a.6.6 0 0 0-.5.8z"/>
+  </symbol>
+</svg>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <span class="loader-mark">GA</span>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Animated Background -->
+<div class="bg-mesh" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">G<span>A</span></a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+      <a class="nav-github" href="https://github.com/atishgaddam" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg width="20" height="20"><use href="#icon-github"></use></svg>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="home">
+  <div class="hero-content reveal">
+    <p class="hero-eyebrow">Computer Science Engineering Student</p>
+    <h1 class="hero-title">
+      Gaddam <span class="gold-text">Atish</span>
+    </h1>
+    <p class="hero-subtitle">
+      <span id="typedText"></span><span class="cursor-blink">|</span>
+    </p>
+    <p class="hero-desc">
+      I build responsive, elegant web experiences at the intersection of
+      design, code, and intelligence — turning ideas into interfaces people enjoy using.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary magnetic">View Projects</a>
+      <a href="#contact" class="btn btn-outline magnetic">Contact Me</a>
+      <a href="https://github.com/atishgaddam" target="_blank" rel="noopener" class="btn btn-outline btn-github magnetic">
+        <svg width="17" height="17"><use href="#icon-github"></use></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-avatar reveal">
+    <div class="avatar-ring"></div>
+    <div class="avatar-ring ring-2"></div>
+    <div class="avatar-core">
+      <img src="profile.png" alt="Gaddam Atish" class="avatar-photo">
+    </div>
+    <div class="orbit-dot dot-1"></div>
+    <div class="orbit-dot dot-2"></div>
+    <div class="orbit-dot dot-3"></div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll down">
+    <span></span>
+  </a>
+</header>
+
+<main>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="section-head reveal">
+      <p class="eyebrow">01 — Introduction</p>
+      <h2 class="section-title">About <span class="gold-text">Me</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card profile-card reveal">
+        <div class="profile-glow"></div>
+        <div class="profile-mark">GA</div>
+        <h3>Gaddam Atish</h3>
+        <p class="profile-role">Frontend Developer &amp; CS Student</p>
+        <p class="profile-loc">Hyderabad, Telangana, India</p>
+        <div class="profile-tags">
+          <span>Frontend</span><span>AI/CV</span><span>Databases</span>
+        </div>
+        <a class="profile-github" href="https://github.com/atishgaddam" target="_blank" rel="noopener">
+          <svg width="16" height="16"><use href="#icon-github"></use></svg>
+          github.com/atishgaddam
+        </a>
+      </div>
+
+      <div class="about-card about-text reveal">
+        <p>
+          I am a passionate Computer Science Engineering student with a strong interest in
+          Frontend Development, Artificial Intelligence, Computer Vision, and Database Systems.
+          I enjoy transforming ideas into responsive, user-friendly web applications with clean
+          UI/UX design and smooth user experiences.
+        </p>
+        <p>
+          I continuously enhance my skills by building real-world projects and exploring modern
+          technologies. My goal is to become a skilled Software Engineer capable of creating
+          impactful digital products that combine performance, functionality, and elegant design.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <h4>B.Tech, Computer Science Engineering</h4>
+              <p>Building projects across the web, AI, and computer vision</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <h4>Self-Driven Certifications</h4>
+              <p>IBM Python, Google, Ignite AI Bootcamp, SDC, UI/UX</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <div>
+              <h4>Currently Exploring</h4>
+              <p>Node.js, MERN Stack, Generative AI</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <span class="stat-num" data-count="4">0</span><span class="stat-plus">+</span>
+        <p>Projects Completed</p>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num" data-count="4">0</span><span class="stat-plus">+</span>
+        <p>Certifications</p>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num" data-count="10">0</span><span class="stat-plus">+</span>
+        <p>Technologies Learned</p>
+      </div>
+      <div class="stat-card reveal">
+        <span class="stat-num stat-infinite">∞</span>
+        <p>Passion for Learning</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 — Toolkit</p>
+      <h2 class="section-title">Skills &amp; <span class="gold-text">Technologies</span></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Frontend</h3>
+        <div class="bars">
+          <div class="bar"><span class="bar-label">HTML5</span><div class="bar-track"><div class="bar-fill" data-level="95"></div></div></div>
+          <div class="bar"><span class="bar-label">CSS3</span><div class="bar-track"><div class="bar-fill" data-level="90"></div></div></div>
+          <div class="bar"><span class="bar-label">JavaScript</span><div class="bar-track"><div class="bar-fill" data-level="85"></div></div></div>
+          <div class="bar"><span class="bar-label">Responsive Design</span><div class="bar-track"><div class="bar-fill" data-level="90"></div></div></div>
+          <div class="bar"><span class="bar-label">Flexbox &amp; Grid</span><div class="bar-track"><div class="bar-fill" data-level="88"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>Languages &amp; Data</h3>
+        <div class="bars">
+          <div class="bar"><span class="bar-label">Java</span><div class="bar-track"><div class="bar-fill" data-level="75"></div></div></div>
+          <div class="bar"><span class="bar-label">Python</span><div class="bar-track"><div class="bar-fill" data-level="85"></div></div></div>
+          <div class="bar"><span class="bar-label">MySQL</span><div class="bar-track"><div class="bar-fill" data-level="80"></div></div></div>
+          <div class="bar"><span class="bar-label">OpenCV</span><div class="bar-track"><div class="bar-fill" data-level="75"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h3>Tools</h3>
+        <div class="icon-cloud">
+          <span class="icon-chip">Git</span>
+          <span class="icon-chip">GitHub</span>
+          <span class="icon-chip">VS Code</span>
+          <span class="icon-chip">Figma</span>
+        </div>
+        <h3 class="learning-heading">Currently Learning</h3>
+        <div class="icon-cloud learning">
+          <span class="icon-chip glow-chip">Node.js</span>
+          <span class="icon-chip glow-chip">MERN Stack</span>
+          <span class="icon-chip glow-chip">Generative AI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section" id="projects">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 — Selected Work</p>
+      <h2 class="section-title">Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card tilt-card reveal">
+        <div class="project-glow"></div>
+        <span class="project-num">01</span>
+        <h3>Google Homepage Clone</h3>
+        <p>Responsive Google homepage built using HTML and CSS with pixel-perfect layout and responsive design.</p>
+        <div class="tag-row"><span>HTML</span><span>CSS</span></div>
+        <button class="btn btn-outline btn-disabled" disabled>Coming Soon</button>
+      </article>
+
+      <article class="project-card tilt-card reveal">
+        <div class="project-glow"></div>
+        <span class="project-num">02</span>
+        <h3>Nike Landing Page</h3>
+        <p>Modern responsive landing page inspired by Nike using CSS Grid, Flexbox, and engaging animations.</p>
+        <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <button class="btn btn-outline btn-disabled" disabled>Coming Soon</button>
+      </article>
+
+      <article class="project-card tilt-card reveal">
+        <div class="project-glow"></div>
+        <span class="project-badge">⭐ Featured Project</span>
+        <span class="project-num">03</span>
+        <h3>Smart Attendance System</h3>
+        <p>AI-powered attendance system that detects and recognizes faces in real time, automatically marking and storing attendance records.</p>
+        <div class="tag-row"><span>Python</span><span>OpenCV</span><span>NumPy</span><span>Face Detection</span></div>
+        <a class="btn btn-outline btn-github" href="https://github.com/atishgaddam/Smart-Attendance-System" target="_blank" rel="noopener">
+          <svg width="16" height="16"><use href="#icon-github"></use></svg>
+          View on GitHub
+        </a>
+      </article>
+
+      <article class="project-card tilt-card reveal">
+        <div class="project-glow"></div>
+        <span class="project-badge badge-latest">Latest Project</span>
+        <span class="project-num">04</span>
+        <h3>Retail Sales Analysis</h3>
+        <p>Designed and analyzed a retail sales database with advanced SQL queries covering customer behavior, product performance, and revenue growth.</p>
+        <div class="tag-row"><span>MySQL</span><span>SQL</span><span>Data Analysis</span></div>
+        <a class="btn btn-outline btn-github" href="https://github.com/atishgaddam/retail-sales-sql-analysis" target="_blank" rel="noopener">
+          <svg width="16" height="16"><use href="#icon-github"></use></svg>
+          View on GitHub
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="section" id="certifications">
+    <div class="section-head reveal">
+      <p class="eyebrow">04 — Recognition</p>
+      <h2 class="section-title">Certifications</h2>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card reveal"><span class="cert-icon">◆</span><p>IBM Python Fundamentals</p></div>
+      <div class="cert-card reveal"><span class="cert-icon">◆</span><p>Google Certification</p></div>
+      <div class="cert-card reveal"><span class="cert-icon">◆</span><p>Ignite AI Bootcamp</p></div>
+      <div class="cert-card reveal"><span class="cert-icon">◆</span><p>Student Developers Community Bootcamp</p></div>
+      <div class="cert-card reveal"><span class="cert-icon">◆</span><p>UI/UX Workshop</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="section-head reveal">
+      <p class="eyebrow">05 — Get In Touch</p>
+      <h2 class="section-title">Contact <span class="gold-text">Me</span></h2>
+    </div>
+
+    <div class="contact-grid reveal">
+      <a class="contact-card magnetic" href="mailto:atishgaddam2006@gmail.com">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">atishgaddam2006@gmail.com</span>
+      </a>
+      <a class="contact-card magnetic" href="tel:+919391091318">
+        <span class="contact-label">Phone</span>
+        <span class="contact-value">+91 9391091318</span>
+      </a>
+      <div class="contact-card">
+        <span class="contact-label">Location</span>
+        <span class="contact-value">Hyderabad, Telangana, India</span>
+      </div>
+      <a class="contact-card magnetic" href="https://www.linkedin.com/in/atishgaddam" target="_blank" rel="noopener">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">/in/atishgaddam</span>
+      </a>
+      <a class="contact-card contact-card-github magnetic" href="https://github.com/atishgaddam" target="_blank" rel="noopener">
+        <span class="contact-label">
+          <svg width="14" height="14"><use href="#icon-github"></use></svg>
+          GitHub
+        </span>
+        <span class="contact-value">/atishgaddam</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Designed &amp; Built by Gaddam Atish</p>
+  <div class="footer-icons">
+    <a href="https://github.com/atishgaddam" target="_blank" rel="noopener" aria-label="GitHub" class="footer-icon">
+      <svg width="18" height="18"><use href="#icon-github"></use></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/atishgaddam" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer-icon">
+      <svg width="18" height="18"><use href="#icon-linkedin"></use></svg>
+    </a>
+    <a href="mailto:atishgaddam2006@gmail.com" aria-label="Email" class="footer-icon">
+      <svg width="18" height="18"><use href="#icon-mail"></use></svg>
+    </a>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="script.js"></script>
+</body>
+</html>
